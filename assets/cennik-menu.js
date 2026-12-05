@@ -1,4 +1,4 @@
-/* BS Cenník – bočné menu kategórií: zvýrazní kategóriu, v ktorej práve čítate.
+/* Listino – bočné menu kategórií: zvýrazní kategóriu, v ktorej práve čítate.
    Aktívna je posledná kategória, ktorej nadpis už prešiel hornou časťou okna; na konci stránky posledná.
    Po kliknutí ostane zvýraznená kliknutá kategória (aj keď je krátka a nedá sa posunúť až hore). */
 ( function () {

@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: BS Cenník
+ * Plugin Name: Listino
  * Description: Jeden cenník pre celý web. Ceny sa upravujú len v menu Cenník, na stránky sa vkladajú blokom „Cenník“ a aktualizujú sa samé.
  * Version: 2.3.0
  * Requires at least: 6.5

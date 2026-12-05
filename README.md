@@ -1,4 +1,4 @@
-# Listino – BS Cenník
+# Listino – cenník pre WordPress
 
 WordPress plugin s jedným cenníkom pre celý web. Ceny sa upravujú len v menu **Cenník**, na stránky sa vkladajú blokom „Cenník“ a aktualizujú sa samé.
 
