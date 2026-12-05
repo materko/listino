@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "bs-cennik/cennik",
+	"title": "Cenník",
+	"category": "widgets",
+	"icon": "tag",
+	"description": "Vloží cenník alebo jeho časť. Ceny sa upravujú len v menu Cenník – tu sa aktualizujú samé.",
+	"keywords": [ "cennik", "ceny", "cena", "price" ],
+	"textdomain": "bs-cennik",
+	"attributes": {
+		"vyber": { "type": "string", "default": "" },
+		"polozky": { "type": "array", "items": { "type": "number" }, "default": [] },
+		"nadpis": { "type": "boolean", "default": true },
+		"platnost": { "type": "boolean", "default": false },
+		"menu": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true }
+	},
+	"editorScript": "bs-cennik-block",
+	"style": "bs-cennik"
+}

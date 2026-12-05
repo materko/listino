@@ -1,0 +1,108 @@
+/* BS Cenník – výpis na webe. Farby berie z palety témy (Kadence: Vzhľad → Prispôsobiť → Farby). */
+.bs-cennik {
+	--bsc-skupina-bg: var(--global-palette2, #1dc0ca);
+	--bsc-skupina-text: var(--global-palette9, #fff);
+	--bsc-kat: var(--global-palette2, #1dc0ca);
+	--bsc-text: var(--global-palette3, #333);
+	--bsc-line: var(--global-palette7, #ebebeb);
+	--bsc-zebra: var(--global-palette8, #f3f3f3);
+	margin: 0 0 2em;
+}
+.bs-cennik__nadpis { margin: 0 0 .6em; }
+.bs-cennik__kategoria { margin: 0 0 2.2em; }
+.bs-cennik__kat-nazov { color: var(--bsc-kat); margin: 0 0 .5em; }
+.bs-cennik ul.bs-cennik__zoznam { list-style: none; margin: 0; padding: 0; border: 1px solid var(--bsc-line); border-radius: 4px; overflow: hidden; }
+.bs-cennik ul.bs-cennik__zoznam > li { margin: 0; list-style: none; }
+.bs-cennik__skupina {
+	background: var(--bsc-skupina-bg);
+	color: var(--bsc-skupina-text);
+	font-weight: 700;
+	letter-spacing: .3px;
+	padding: 10px 14px;
+}
+.bs-cennik__riadok {
+	display: flex;
+	align-items: baseline;
+	gap: 16px;
+	padding: 12px 14px;
+	color: var(--bsc-text);
+	border-top: 1px solid var(--bsc-line);
+	line-height: 1.45;
+}
+.bs-cennik__zoznam > .bs-cennik__riadok:first-child,
+.bs-cennik__skupina + .bs-cennik__riadok { border-top: 0; }
+.bs-cennik__riadok:nth-child(even) { background: var(--bsc-zebra); }
+.bs-cennik__sluzba { flex: 1 1 auto; min-width: 0; }
+.bs-cennik__cena { flex: 0 0 auto; white-space: nowrap; font-weight: 700; text-align: right; }
+.bs-cennik__platnost { font-size: .9em; opacity: .75; margin-top: 1em; }
+.bs-cennik__prazdny { padding: 12px 14px; border: 1px dashed #c3c4c7; color: #646970; }
+
+/* ── Bočné menu kategórií (blok Cenník → „Bočné menu kategórií“) ── */
+.bs-cennik--menu {
+	--bsc-menu-akcent: var(--bsc-kat);
+	--bsc-menu-text: var(--global-palette4, #666);
+	--bsc-menu-top: 24px;
+	display: grid;
+	grid-template-columns: minmax(170px, 210px) minmax(0, 1fr);
+	gap: 0 44px;
+	align-items: start;
+}
+.admin-bar .bs-cennik--menu { --bsc-menu-top: 56px; }
+.bs-cennik__menu { position: sticky; top: var(--bsc-menu-top); }
+/* text menu zarovnaný s ľavým okrajom obsahu (nadpis stránky); čiarka aktívnej položky je vľavo od neho */
+.bs-cennik .bs-cennik__menu ul { list-style: none; margin: 0; padding: 0; }
+.bs-cennik__menu li { margin: 0; }
+.bs-cennik__menu a {
+	display: block;
+	margin-left: -16px;
+	padding: 9px 0 9px 14px;
+	border-left: 2px solid transparent;
+	color: var(--bsc-menu-text);
+	font-size: 15px;
+	line-height: 1.35;
+	text-decoration: none;
+	transition: color .15s, border-color .15s, background-color .15s;
+}
+.bs-cennik__menu a:hover { color: var(--bsc-text); }
+.bs-cennik__menu a.is-active { color: var(--bsc-menu-akcent); border-left-color: var(--bsc-menu-akcent); font-weight: 700; }
+.bs-cennik--menu .bs-cennik__kategoria { scroll-margin-top: var(--bsc-menu-top); }
+@media (prefers-reduced-motion: no-preference) {
+	html:has(.bs-cennik--menu) { scroll-behavior: smooth; }
+}
+@media (max-width: 900px) {
+	.bs-cennik--menu { display: block; }
+	.bs-cennik__menu {
+		top: 0;
+		z-index: 5;
+		margin: 0 0 1.4em;
+		padding: 8px 0;
+		background: var(--global-palette9, #fff);
+		box-shadow: 0 6px 10px -8px rgba(0, 0, 0, .18);
+	}
+	.bs-cennik__menu ul { display: flex; gap: 8px; border: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+	.bs-cennik__menu ul::-webkit-scrollbar { display: none; }
+	.bs-cennik__menu li { flex: 0 0 auto; }
+	.bs-cennik__menu a {
+		margin: 0;
+		padding: 7px 14px;
+		border: 1px solid var(--bsc-line);
+		border-radius: 999px;
+		font-size: 14px;
+		white-space: nowrap;
+	}
+	.bs-cennik__menu a:hover { border-color: var(--global-palette6, #b5b5b5); }
+	.bs-cennik__menu a.is-active { color: #fff; background: var(--bsc-menu-akcent); border-color: var(--bsc-menu-akcent); }
+	.bs-cennik--menu .bs-cennik__kategoria { scroll-margin-top: 70px; }
+}
+
+@media (max-width: 600px) {
+	.bs-cennik__riadok { padding: 10px 12px; gap: 12px; font-size: .95em; }
+	.bs-cennik__skupina { padding: 9px 12px; }
+}
+
+@media print {
+	.bs-cennik__menu { display: none; }
+	.bs-cennik--menu { display: block; }
+	.bs-cennik__riadok:nth-child(even) { background: #f3f3f3 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	.bs-cennik__skupina { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
